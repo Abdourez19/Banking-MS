@@ -1,0 +1,6 @@
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\BankingDTOs\bin\Debug\BankingDTOs.dll
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\BankingDTOs\bin\Debug\BankingDTOs.pdb
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\BankingDTOs\obj\Debug\BankingDTOs.csproj.AssemblyReference.cache
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\BankingDTOs\obj\Debug\BankingDTOs.csproj.CoreCompileInputs.cache
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\BankingDTOs\obj\Debug\BankingDTOs.dll
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\BankingDTOs\obj\Debug\BankingDTOs.pdb

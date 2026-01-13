@@ -1,0 +1,11 @@
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking.Business\bin\Debug\Banking.Business.dll
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking.Business\bin\Debug\Banking.Business.pdb
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking.Business\bin\Debug\Banking.DataAccess.dll
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking.Business\bin\Debug\BankingDTOs.dll
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking.Business\bin\Debug\Banking.DataAccess.pdb
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking.Business\bin\Debug\BankingDTOs.pdb
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking.Business\obj\Debug\Banking_Business.csproj.AssemblyReference.cache
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking.Business\obj\Debug\Banking_Business.csproj.CoreCompileInputs.cache
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking.Business\obj\Debug\Banking_.1E2BA17E.Up2Date
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking.Business\obj\Debug\Banking.Business.dll
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking.Business\obj\Debug\Banking.Business.pdb
