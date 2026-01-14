@@ -30,22 +30,32 @@ namespace Banking_MS.Transactions
         public frmTransactionHistory()
         {
             InitializeComponent();
-            cbRowsPerPage.SelectedIndex = 0;
-            _ResetTransactionHistory();
         }
 
-        private async Task _FillUsersComboBox ()
+        private async void frmTransactionHistory_Load(object sender, EventArgs e)
+        {
+            await _ResetTransactionHistory();
+        }
+
+
+        
+        private async Task _FillUsersComboBox()
         {
             cbOperators.Items.Clear();
-            _Userslist =await clsUser.GetUsersList();
+
+            _Userslist = await clsUser.GetUsersList();
+
             foreach (var user in _Userslist) 
                 cbOperators.Items.Add(user.Username);
+
+            dtpTransactionDate.MaxDate = DateTime.Now;
         }
         private async Task _ResetTransactionHistory()
         {
-            await _FillUsersComboBox();
 
-            if (int.TryParse(cbRowsPerPage.Text, out int RowsNumber)) 
+             await _FillUsersComboBox();
+
+             if (int.TryParse(cbRowsPerPage.Text, out int RowsNumber)) 
                 _RowsPerPage = RowsNumber;
 
             //Create Pagination Info
@@ -53,26 +63,27 @@ namespace Banking_MS.Transactions
             PaginationInfo.ClientName = txtClientName.Text;
             PaginationInfo.OperatorUsername = cbOperators.Text;
             PaginationInfo.TransactionType = cbTransactionTypes.Text;
-            if (DateTime.TryParse(mtxtTransactionDate.Text, out DateTime Result))
-            {
-                PaginationInfo.TransactionDate = Result.ToString();
-            }
-            PaginationInfo.RowsPerPage = Convert.ToInt32(_RowsPerPage);
             PaginationInfo.PageNumber = Convert.ToInt32(_PageNumber);
 
+            if (!dtpTransactionDate.Checked)
+                PaginationInfo.TransactionDate = null;
+            else
+                PaginationInfo.TransactionDate = dtpTransactionDate.Value.ToShortDateString();
+
+                PaginationInfo.RowsPerPage = Convert.ToInt32(_RowsPerPage);
+
+            _historyCount = await clsTransaction.GetTransactionsCountAsync();
+            lblTotalTransactionsNumber.Text = $"{_historyCount}";
 
             //Load Transaction History List
             TransactionHistory = await clsTransaction.GetTransactionsHistoryDetailsWithPaginationAsync(PaginationInfo);
             dgvTransactiosHistory.DataSource = TransactionHistory;
 
-            _historyCount = TransactionHistory.Count;
 
-            if (_historyCount <= 0)
+            if (TransactionHistory.Count <= 0)
                 lblEmptyTransactionHistory.Visible = true;
             else
                 lblEmptyTransactionHistory.Visible = false;
-
-            lblTotalTransactionsNumber.Text = $"{_historyCount}";
 
         }
 
@@ -87,6 +98,12 @@ namespace Banking_MS.Transactions
                         char.IsWhiteSpace(e.KeyChar))
                 e.Handled = true;
         }
+        private void cbRecordsPerPage_PreventTyping_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsPunctuation(e.KeyChar) || char.IsLetterOrDigit(e.KeyChar) ||
+                        char.IsControl(e.KeyChar) || char.IsWhiteSpace(e.KeyChar))
+                e.Handled = true;
+        }
         private void txtClientName_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (char.IsNumber(e.KeyChar) || char.IsSymbol(e.KeyChar) || char.IsPunctuation(e.KeyChar))
@@ -96,16 +113,14 @@ namespace Banking_MS.Transactions
         }
         private async void btnFilter_Click(object sender, EventArgs e)
         {
-            await _ResetTransactionHistory();
-        }
-        private async void btnRefreshList_Click(object sender, EventArgs e)
-        {
+
             await _ResetTransactionHistory();
         }
         private async void btnNextPage_Click(object sender, EventArgs e)
         {
             _PageNumber += 1;
             await _ResetTransactionHistory();
+
             if (dgvTransactiosHistory.Rows.Count < 1)
             {
                 _PageNumber -= 1;
@@ -115,12 +130,32 @@ namespace Banking_MS.Transactions
         private async void btnPreviousPage_Click(object sender, EventArgs e)
         {
             _PageNumber -= 1;
+
+            if (_PageNumber <= 0)
+                _PageNumber = 1;
+
             await _ResetTransactionHistory();
+
             if (dgvTransactiosHistory.Rows.Count < 1)
             {
                 _PageNumber += 1;
                 await _ResetTransactionHistory();
             }
         }
+        private async void cbRowsPerPage_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            _PageNumber = 1;
+            await _ResetTransactionHistory();
+        }
+        private async void btnResetFilter_Click(object sender, EventArgs e)
+        {
+            txtClientName.Clear();
+            cbOperators.Text = string.Empty;
+            cbTransactionTypes.Text = string.Empty;
+            _PageNumber = 1;
+            dtpTransactionDate.Checked = false;
+            await _ResetTransactionHistory();
+        }
+
     }
 }

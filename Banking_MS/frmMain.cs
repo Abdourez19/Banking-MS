@@ -182,6 +182,9 @@ namespace Banking_MS
             _HandleMenuButtonExpansion((Button)sender);
             lblWindowTitle.Text =  btnTransactions.Text;
         }
+
+
+        // SUB-Menu Buttons
         private void btnClientsList_Click(object sender, EventArgs e)
         {
             _HandleSubMenuButtonsColor((Button)sender);
@@ -202,30 +205,31 @@ namespace Banking_MS
         }
         private void btnAddUser_Click(object sender, EventArgs e)
         {
+            _HandleSubMenuButtonsColor((Button)sender);
             frmAdd_EditUser frm = new frmAdd_EditUser();
             frm.ShowDialog();
         }
-
         private void btnDeposit_Click(object sender, EventArgs e)
         {
+            _HandleSubMenuButtonsColor((Button)sender);
             frmDeposit frm = new frmDeposit();
             frm.ShowDialog();
         }
-
         private void btnWithdraw_Click(object sender, EventArgs e)
         {
+            _HandleSubMenuButtonsColor((Button)sender);
             frmWithdraw frm = new frmWithdraw();
             frm.ShowDialog();
         }
-
         private void btnTransfer_Click(object sender, EventArgs e)
         {
+            _HandleSubMenuButtonsColor((Button)sender);
             frmTransfer frm = new frmTransfer();
             frm.ShowDialog();
         }
-
         private void btnTransactionsHistory_Click(object sender, EventArgs e)
         {
+            _HandleSubMenuButtonsColor((Button)sender);
             frmTransactionHistory frm = new frmTransactionHistory();
             frm.ShowDialog();
         }

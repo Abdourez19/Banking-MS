@@ -26,6 +26,7 @@ namespace Banking.DataAccess
                 using (SqlCommand command = new SqlCommand("SP_GetAllUsers", connection))
                 {
                     command.CommandType = CommandType.StoredProcedure;
+
                     await connection.OpenAsync();
                     using (SqlDataReader reader = await command.ExecuteReaderAsync())
                     {

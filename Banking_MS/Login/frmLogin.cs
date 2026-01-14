@@ -23,7 +23,7 @@ namespace Banking_MS.Login
         }
 
 
-        private async void _LoadCurrentUserData()
+        private async Task _LoadCurrentUserData()
         {
             string Username = txtUsername.Text.Trim();
             string Password = clsUtile.ComputeHash(txtPassword.Text.Trim());
@@ -45,9 +45,9 @@ namespace Banking_MS.Login
             frm.ShowDialog();
         }
 
-        private void btnLogin_Click(object sender, EventArgs e)
+        private async void btnLogin_Click(object sender, EventArgs e)
         {
-            _LoadCurrentUserData();
+            await _LoadCurrentUserData();
         }
     }
 }

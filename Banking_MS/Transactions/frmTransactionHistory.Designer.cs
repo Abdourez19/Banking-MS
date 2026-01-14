@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmTransactionHistory));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.label5 = new System.Windows.Forms.Label();
             this.panel5 = new System.Windows.Forms.Panel();
             this.label4 = new System.Windows.Forms.Label();
@@ -44,18 +44,17 @@
             this.cbRowsPerPage = new System.Windows.Forms.ComboBox();
             this.label = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
-            this.btnRefreshList = new System.Windows.Forms.Button();
+            this.btnResetFilter = new System.Windows.Forms.Button();
             this.dgvTransactiosHistory = new System.Windows.Forms.DataGridView();
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.dtpTransactionDate = new System.Windows.Forms.DateTimePicker();
             this.cbTransactionTypes = new System.Windows.Forms.ComboBox();
             this.cbOperators = new System.Windows.Forms.ComboBox();
             this.txtClientName = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.mtxtTransactionDate = new System.Windows.Forms.MaskedTextBox();
-            this.label8 = new System.Windows.Forms.Label();
             this.lblEmptyTransactionHistory = new System.Windows.Forms.Label();
             this.panel5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTransactiosHistory)).BeginInit();
@@ -98,15 +97,15 @@
             // 
             this.btnFilter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(150)))), ((int)(((byte)(111)))));
             this.btnFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnFilter.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnFilter.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnFilter.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.btnFilter.Image = global::Banking_MS.Properties.Resources.search;
             this.btnFilter.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnFilter.Location = new System.Drawing.Point(787, 124);
+            this.btnFilter.Location = new System.Drawing.Point(771, 124);
             this.btnFilter.Name = "btnFilter";
-            this.btnFilter.Size = new System.Drawing.Size(88, 31);
+            this.btnFilter.Size = new System.Drawing.Size(104, 31);
             this.btnFilter.TabIndex = 56;
-            this.btnFilter.Text = "Filter";
+            this.btnFilter.Text = "Apply Filter";
             this.btnFilter.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnFilter.UseVisualStyleBackColor = false;
             this.btnFilter.Click += new System.EventHandler(this.btnFilter_Click);
@@ -176,7 +175,9 @@
             this.cbRowsPerPage.Name = "cbRowsPerPage";
             this.cbRowsPerPage.Size = new System.Drawing.Size(73, 21);
             this.cbRowsPerPage.TabIndex = 50;
-            this.cbRowsPerPage.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.ComboBox_PreventTyping_KeyPress);
+            this.cbRowsPerPage.Text = "10";
+            this.cbRowsPerPage.SelectedIndexChanged += new System.EventHandler(this.cbRowsPerPage_SelectedIndexChanged);
+            this.cbRowsPerPage.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.cbRecordsPerPage_PreventTyping_KeyPress);
             // 
             // label
             // 
@@ -206,22 +207,22 @@
             this.btnClose.UseVisualStyleBackColor = false;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
             // 
-            // btnRefreshList
+            // btnResetFilter
             // 
-            this.btnRefreshList.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(150)))), ((int)(((byte)(111)))));
-            this.btnRefreshList.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRefreshList.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRefreshList.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnRefreshList.Image = global::Banking_MS.Properties.Resources.refresh;
-            this.btnRefreshList.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnRefreshList.Location = new System.Drawing.Point(787, 84);
-            this.btnRefreshList.Name = "btnRefreshList";
-            this.btnRefreshList.Size = new System.Drawing.Size(88, 31);
-            this.btnRefreshList.TabIndex = 47;
-            this.btnRefreshList.Text = "Refresh";
-            this.btnRefreshList.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnRefreshList.UseVisualStyleBackColor = false;
-            this.btnRefreshList.Click += new System.EventHandler(this.btnRefreshList_Click);
+            this.btnResetFilter.BackColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.btnResetFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnResetFilter.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnResetFilter.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnResetFilter.Image = global::Banking_MS.Properties.Resources.refresh;
+            this.btnResetFilter.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnResetFilter.Location = new System.Drawing.Point(771, 84);
+            this.btnResetFilter.Name = "btnResetFilter";
+            this.btnResetFilter.Size = new System.Drawing.Size(104, 31);
+            this.btnResetFilter.TabIndex = 47;
+            this.btnResetFilter.Text = "Reset Filter";
+            this.btnResetFilter.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnResetFilter.UseVisualStyleBackColor = false;
+            this.btnResetFilter.Click += new System.EventHandler(this.btnResetFilter_Click);
             // 
             // dgvTransactiosHistory
             // 
@@ -229,45 +230,45 @@
             this.dgvTransactiosHistory.AllowUserToAddRows = false;
             this.dgvTransactiosHistory.AllowUserToDeleteRows = false;
             this.dgvTransactiosHistory.AllowUserToResizeRows = false;
-            dataGridViewCellStyle13.BackColor = System.Drawing.Color.Silver;
-            dataGridViewCellStyle13.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle13.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.Color.Blue;
-            this.dgvTransactiosHistory.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.Silver;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.Blue;
+            this.dgvTransactiosHistory.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle5;
             this.dgvTransactiosHistory.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvTransactiosHistory.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders;
             this.dgvTransactiosHistory.BackgroundColor = System.Drawing.SystemColors.ButtonHighlight;
             this.dgvTransactiosHistory.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.dgvTransactiosHistory.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SunkenHorizontal;
             this.dgvTransactiosHistory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle14.BackColor = System.Drawing.SystemColors.InactiveBorder;
-            dataGridViewCellStyle14.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvTransactiosHistory.DefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.InactiveBorder;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvTransactiosHistory.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvTransactiosHistory.GridColor = System.Drawing.SystemColors.Control;
             this.dgvTransactiosHistory.Location = new System.Drawing.Point(5, 162);
             this.dgvTransactiosHistory.Margin = new System.Windows.Forms.Padding(4);
             this.dgvTransactiosHistory.Name = "dgvTransactiosHistory";
             this.dgvTransactiosHistory.ReadOnly = true;
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle15.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvTransactiosHistory.RowHeadersDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvTransactiosHistory.RowHeadersDefaultCellStyle = dataGridViewCellStyle7;
             this.dgvTransactiosHistory.RowHeadersVisible = false;
             this.dgvTransactiosHistory.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-            dataGridViewCellStyle16.BackColor = System.Drawing.Color.WhiteSmoke;
-            dataGridViewCellStyle16.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle16.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.Color.Blue;
-            this.dgvTransactiosHistory.RowsDefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.WhiteSmoke;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.Blue;
+            this.dgvTransactiosHistory.RowsDefaultCellStyle = dataGridViewCellStyle8;
             this.dgvTransactiosHistory.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
             this.dgvTransactiosHistory.Size = new System.Drawing.Size(868, 242);
             this.dgvTransactiosHistory.TabIndex = 43;
@@ -285,8 +286,7 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.groupBox1.Controls.Add(this.label8);
-            this.groupBox1.Controls.Add(this.mtxtTransactionDate);
+            this.groupBox1.Controls.Add(this.dtpTransactionDate);
             this.groupBox1.Controls.Add(this.cbTransactionTypes);
             this.groupBox1.Controls.Add(this.cbOperators);
             this.groupBox1.Controls.Add(this.txtClientName);
@@ -297,10 +297,22 @@
             this.groupBox1.Font = new System.Drawing.Font("Segoe UI Black", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(7, 84);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(774, 71);
+            this.groupBox1.Size = new System.Drawing.Size(751, 71);
             this.groupBox1.TabIndex = 58;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Filter Result:";
+            // 
+            // dtpTransactionDate
+            // 
+            this.dtpTransactionDate.Checked = false;
+            this.dtpTransactionDate.CustomFormat = "";
+            this.dtpTransactionDate.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtpTransactionDate.Location = new System.Drawing.Point(543, 40);
+            this.dtpTransactionDate.MinDate = new System.DateTime(2024, 1, 1, 0, 0, 0, 0);
+            this.dtpTransactionDate.Name = "dtpTransactionDate";
+            this.dtpTransactionDate.ShowCheckBox = true;
+            this.dtpTransactionDate.Size = new System.Drawing.Size(200, 23);
+            this.dtpTransactionDate.TabIndex = 67;
             // 
             // cbTransactionTypes
             // 
@@ -310,7 +322,7 @@
             "Withdraw",
             "Send",
             "Receive"});
-            this.cbTransactionTypes.Location = new System.Drawing.Point(379, 41);
+            this.cbTransactionTypes.Location = new System.Drawing.Point(365, 40);
             this.cbTransactionTypes.Name = "cbTransactionTypes";
             this.cbTransactionTypes.Size = new System.Drawing.Size(126, 23);
             this.cbTransactionTypes.TabIndex = 63;
@@ -320,7 +332,7 @@
             // 
             this.cbOperators.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbOperators.FormattingEnabled = true;
-            this.cbOperators.Location = new System.Drawing.Point(194, 41);
+            this.cbOperators.Location = new System.Drawing.Point(187, 40);
             this.cbOperators.Name = "cbOperators";
             this.cbOperators.Size = new System.Drawing.Size(126, 23);
             this.cbOperators.TabIndex = 62;
@@ -328,6 +340,7 @@
             // 
             // txtClientName
             // 
+            this.txtClientName.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtClientName.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtClientName.Location = new System.Drawing.Point(9, 40);
             this.txtClientName.Name = "txtClientName";
@@ -339,7 +352,7 @@
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(564, 20);
+            this.label7.Location = new System.Drawing.Point(543, 20);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(94, 13);
             this.label7.TabIndex = 60;
@@ -349,7 +362,7 @@
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(379, 20);
+            this.label6.Location = new System.Drawing.Point(365, 20);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(94, 13);
             this.label6.TabIndex = 59;
@@ -359,41 +372,20 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(194, 20);
+            this.label2.Location = new System.Drawing.Point(187, 20);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(110, 13);
             this.label2.TabIndex = 58;
             this.label2.Text = "Operator Username:";
             // 
-            // mtxtTransactionDate
-            // 
-            this.mtxtTransactionDate.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.mtxtTransactionDate.Location = new System.Drawing.Point(564, 42);
-            this.mtxtTransactionDate.Mask = "00/00/0000";
-            this.mtxtTransactionDate.Name = "mtxtTransactionDate";
-            this.mtxtTransactionDate.Size = new System.Drawing.Size(126, 23);
-            this.mtxtTransactionDate.TabIndex = 65;
-            this.mtxtTransactionDate.ValidatingType = typeof(System.DateTime);
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.ForeColor = System.Drawing.Color.Red;
-            this.label8.Location = new System.Drawing.Point(658, 20);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(73, 13);
-            this.label8.TabIndex = 66;
-            this.label8.Text = "(mm/dd/yyyy)";
-            // 
             // lblEmptyTransactionHistory
             // 
             this.lblEmptyTransactionHistory.AutoSize = true;
-            this.lblEmptyTransactionHistory.Font = new System.Drawing.Font("Segoe UI Black", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblEmptyTransactionHistory.Font = new System.Drawing.Font("Segoe UI Semibold", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblEmptyTransactionHistory.ForeColor = System.Drawing.Color.Red;
             this.lblEmptyTransactionHistory.Location = new System.Drawing.Point(265, 257);
             this.lblEmptyTransactionHistory.Name = "lblEmptyTransactionHistory";
-            this.lblEmptyTransactionHistory.Size = new System.Drawing.Size(349, 30);
+            this.lblEmptyTransactionHistory.Size = new System.Drawing.Size(322, 30);
             this.lblEmptyTransactionHistory.TabIndex = 59;
             this.lblEmptyTransactionHistory.Text = "Empty: No Transactions Found..!";
             this.lblEmptyTransactionHistory.Visible = false;
@@ -414,7 +406,7 @@
             this.Controls.Add(this.cbRowsPerPage);
             this.Controls.Add(this.label);
             this.Controls.Add(this.btnClose);
-            this.Controls.Add(this.btnRefreshList);
+            this.Controls.Add(this.btnResetFilter);
             this.Controls.Add(this.dgvTransactiosHistory);
             this.Controls.Add(this.panel5);
             this.Controls.Add(this.label4);
@@ -424,6 +416,7 @@
             this.Padding = new System.Windows.Forms.Padding(5);
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "Transactions History";
+            this.Load += new System.EventHandler(this.frmTransactionHistory_Load);
             this.panel5.ResumeLayout(false);
             this.panel5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTransactiosHistory)).EndInit();
@@ -447,7 +440,7 @@
         private System.Windows.Forms.ComboBox cbRowsPerPage;
         private System.Windows.Forms.Label label;
         private System.Windows.Forms.Button btnClose;
-        private System.Windows.Forms.Button btnRefreshList;
+        private System.Windows.Forms.Button btnResetFilter;
         private System.Windows.Forms.DataGridView dgvTransactiosHistory;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.GroupBox groupBox1;
@@ -457,8 +450,7 @@
         private System.Windows.Forms.TextBox txtClientName;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.MaskedTextBox mtxtTransactionDate;
-        private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label lblEmptyTransactionHistory;
+        private System.Windows.Forms.DateTimePicker dtpTransactionDate;
     }
 }

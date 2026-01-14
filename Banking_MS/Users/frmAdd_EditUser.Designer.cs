@@ -41,6 +41,7 @@
             this.label13 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
+            this.ontxtPhone = new Banking_MS.Global.OnlyNumbersTextBox();
             this.txtMiddleName = new System.Windows.Forms.TextBox();
             this.txtFirstName = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -71,7 +72,6 @@
             this.label2 = new System.Windows.Forms.Label();
             this.lblOldPassword = new System.Windows.Forms.Label();
             this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
-            this.ontxtPhone = new Banking_MS.Global.OnlyNumbersTextBox();
             this.panel2.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -227,6 +227,14 @@
             this.label4.Size = new System.Drawing.Size(12, 13);
             this.label4.TabIndex = 13;
             this.label4.Text = "*";
+            // 
+            // ontxtPhone
+            // 
+            this.ontxtPhone.Location = new System.Drawing.Point(263, 113);
+            this.ontxtPhone.Name = "ontxtPhone";
+            this.ontxtPhone.Size = new System.Drawing.Size(140, 25);
+            this.ontxtPhone.TabIndex = 4;
+            this.ontxtPhone.Validating += new System.ComponentModel.CancelEventHandler(this.txtRequired_Validating);
             // 
             // txtMiddleName
             // 
@@ -544,14 +552,6 @@
             // 
             this.errorProvider.BlinkRate = 20;
             this.errorProvider.ContainerControl = this;
-            // 
-            // ontxtPhone
-            // 
-            this.ontxtPhone.Location = new System.Drawing.Point(263, 113);
-            this.ontxtPhone.Name = "ontxtPhone";
-            this.ontxtPhone.Size = new System.Drawing.Size(140, 25);
-            this.ontxtPhone.TabIndex = 4;
-            this.ontxtPhone.Validating += new System.ComponentModel.CancelEventHandler(this.txtRequired_Validating);
             // 
             // frmAdd_EditUser
             // 

@@ -31,14 +31,14 @@ namespace Banking_MS.Dashboard
         }
         private async void frmDashboard_Load(object sender, EventArgs e)
         {
-            _ClientsCount =  clsClient.GetClientsCount();
-            lblTotalClients.Text = _ClientsCount.ToString();
-
             _TodayIncomes = await clsClient.GetTodayIncomesAsync();
             lblIncome.Text = _TodayIncomes.ToString();
 
             _TodayExpenses = await clsClient.GetTodayExpensesAsync();
             lblExpenses.Text = _TodayExpenses.ToString();
+
+            _ClientsCount = clsClient.GetClientsCount();
+            lblTotalClients.Text = _ClientsCount.ToString();
         }
 
     }

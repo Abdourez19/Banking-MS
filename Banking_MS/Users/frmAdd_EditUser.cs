@@ -50,7 +50,7 @@ namespace Banking_MS.Users
             OpenFormAsUpdate();
         }
 
-        private async void OpenFormAsUpdate()
+        private async Task OpenFormAsUpdate()
         {
             lblAddEditUserFormTitle.Text = "Update User";
             lblOldPassword.Text = "Old Password:";
@@ -127,7 +127,7 @@ namespace Banking_MS.Users
             _UserToAdd.Permissions = _Permissions;
 
         }
-        private async void UpdateUserInfo()
+        private async Task UpdateUserInfo()
         {
             _UserToUpdate = await clsUser.GetUserByID(_UserID);
             _UserToUpdate.FirstName = txtFirstName.Text;

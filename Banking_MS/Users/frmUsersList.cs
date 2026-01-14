@@ -91,6 +91,10 @@ namespace Banking_MS.Users
         private void btnPreviousPage_Click(object sender, EventArgs e)
         {
             _PageNumber -= 1;
+
+            if (_PageNumber <= 0)
+                _PageNumber = 1; 
+
             _ResetUsersList();
             if (dgvUsersList.Rows.Count < 1)
             {

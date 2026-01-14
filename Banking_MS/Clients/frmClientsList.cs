@@ -57,7 +57,7 @@ namespace Banking_MS.Clients
             dgvClientsList.DataSource = _ClientsList;
 
         } 
-        private async void DeleteClient(int ClientID)
+        private async Task DeleteClient(int ClientID)
         {
             if (await clsClient.DeleteClientAsync(ClientID))
             {
@@ -95,6 +95,9 @@ namespace Banking_MS.Clients
         private  void btnPreviousPage_Click(object sender, EventArgs e)
         {
             _PageNumber -= 1;
+
+            if (_PageNumber <= 0)
+                _PageNumber = 1;
              _ResetClientsList();
             if (dgvClientsList.Rows.Count < 1)
             {
@@ -187,13 +190,13 @@ namespace Banking_MS.Clients
                         char.IsControl(e.KeyChar) || char.IsWhiteSpace(e.KeyChar))
                 e.Handled = true;
         }
-        private void tsmiDeleteClient_Click(object sender, EventArgs e)
+        private async void tsmiDeleteClient_Click(object sender, EventArgs e)
         {
             int.TryParse(dgvClientsList.CurrentRow.Cells["ClientID"].Value.ToString(), out int ID);
 
             if (MessageBox.Show($"Are You Sure You Want to Delete The Client with ID [{ID}]", "Warning",
                                 MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
-                DeleteClient(ID);
+                await DeleteClient(ID);
 
         }
         private void tsmiClientDetails_Click(object sender, EventArgs e)
