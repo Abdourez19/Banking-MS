@@ -13,6 +13,8 @@ using System.Windows.Forms;
 using Banking_Business;
 using Banking_MS.Clients;
 using Banking_MS.Dashboard;
+using Banking_MS.Global;
+using Banking_MS.Login;
 using Banking_MS.Transactions;
 using Banking_MS.Users;
 using BankingDTOs;
@@ -24,13 +26,13 @@ namespace Banking_MS
         private readonly Color _ActiveButtonBackColor  = Color.FromArgb(224, 224, 224);
         private readonly Color _ACtiveButtonForeColor = Color.FromArgb(55, 150, 111);
         private bool _IsPanelExpanded = false;
+        private frmLogin _FrmLogin = null;
 
 
-
-        public frmMain()
+        public frmMain(frmLogin frm)
         {
             InitializeComponent();
-
+            _FrmLogin = frm;
         }
 
         
@@ -232,6 +234,26 @@ namespace Banking_MS
             _HandleSubMenuButtonsColor((Button)sender);
             frmTransactionHistory frm = new frmTransactionHistory();
             frm.ShowDialog();
+        }
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you Sure you want to Leave?", "Confirm",
+                            MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            {
+                clsUtile.CurrentUser = null;
+                _FrmLogin.Show();
+                this.Close();
+            }
+        }
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Are you Sure you want to Leave?", "Confirm",
+                            MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            {
+                clsUtile.CurrentUser = null;
+                _FrmLogin.Show();
+                this.Close();
+            }
         }
     }
 }

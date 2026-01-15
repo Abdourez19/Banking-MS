@@ -235,7 +235,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="AccountMouvements\" />
-    <Folder Include="Payments\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\BankIcon.png" />
