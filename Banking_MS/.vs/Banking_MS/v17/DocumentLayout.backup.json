@@ -3,8 +3,8 @@
   "WorkspaceRootPath": "D:\\Abou hadhoud PROGRAMMING\\Additionnal Projects - Done\\BankSystem\\Banking_MS\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A0A9ECDE-15E1-4629-BD39-2BB27A6BD8FF}|Banking_MS.csproj|d:\\abou hadhoud programming\\additionnal projects - done\\banksystem\\banking_ms\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{A0A9ECDE-15E1-4629-BD39-2BB27A6BD8FF}|Banking_MS.csproj|solutionrelative:frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{A0A9ECDE-15E1-4629-BD39-2BB27A6BD8FF}|Banking_MS.csproj|d:\\abou hadhoud programming\\additionnal projects - done\\banksystem\\banking_ms\\clients\\frmclientslist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A0A9ECDE-15E1-4629-BD39-2BB27A6BD8FF}|Banking_MS.csproj|solutionrelative:clients\\frmclientslist.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -31,14 +31,15 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "frmMain.cs [Design]",
-              "DocumentMoniker": "D:\\Abou hadhoud PROGRAMMING\\Additionnal Projects - Done\\BankSystem\\Banking_MS\\frmMain.cs",
-              "RelativeDocumentMoniker": "frmMain.cs",
-              "ToolTip": "D:\\Abou hadhoud PROGRAMMING\\Additionnal Projects - Done\\BankSystem\\Banking_MS\\frmMain.cs [Design]*",
-              "RelativeToolTip": "frmMain.cs [Design]*",
+              "Title": "frmClientsList.cs",
+              "DocumentMoniker": "D:\\Abou hadhoud PROGRAMMING\\Additionnal Projects - Done\\BankSystem\\Banking_MS\\Clients\\frmClientsList.cs",
+              "RelativeDocumentMoniker": "Clients\\frmClientsList.cs",
+              "ToolTip": "D:\\Abou hadhoud PROGRAMMING\\Additionnal Projects - Done\\BankSystem\\Banking_MS\\Clients\\frmClientsList.cs",
+              "RelativeToolTip": "Clients\\frmClientsList.cs",
+              "ViewState": "AgIAAN4AAAAAAAAAAAAQwPcAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-15T09:38:38.452Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-01-15T23:35:55.082Z",
+              "EditorCaption": ""
             }
           ]
         }

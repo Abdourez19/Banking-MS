@@ -20,6 +20,8 @@ namespace Banking_MS.Login
         frmLogin _FrmLogin = null;
         private string Username = "";
         private string Password = "";
+        enum enConnectionMode { Typing, Registry}
+        private enConnectionMode _Mode = enConnectionMode.Typing;
 
         public frmLogin()
         {
@@ -31,10 +33,26 @@ namespace Banking_MS.Login
 
         private async Task _LoadCurrentUserData()
         {
-            Username = txtUsername.Text.Trim();
+            switch (_Mode)
+            {
+                case enConnectionMode.Typing:
+                    Username = txtUsername.Text.Trim();
+                    Password = clsUtile.ComputeHash(txtPassword.Text.Trim());
 
-            if (Password.Length < 40)
-                Password = clsUtile.ComputeHash(txtPassword.Text.Trim());
+                    break;
+
+                case enConnectionMode.Registry:
+                    if (Username != txtUsername.Text)
+                    {
+                        Username = txtUsername.Text.Trim();
+                        txtPassword.Text = string.Empty;
+                        Password = "";
+                        _Mode = enConnectionMode.Typing;
+                    }
+
+                    break;
+            }
+
 
             clsCurrentUserDTO _CurrentUser = null;
             _CurrentUser = await clsUser.FindUserByUsernamePassword(Username, Password);
@@ -48,9 +66,13 @@ namespace Banking_MS.Login
             if (cbRememberMe.Checked)
             {
                 clsUtile.SaveCredentialsToRegistry(Username, Password);
+                _Mode = enConnectionMode.Registry;
             }
             else
+            { 
                 clsUtile.DeleteCredentials();
+                _Mode = enConnectionMode.Typing;
+            }
 
             clsUtile.CurrentUser = _CurrentUser;
             lblIncorrectCredentials.Visible = false;
@@ -67,11 +89,17 @@ namespace Banking_MS.Login
         {
             if (clsUtile.GetStoredCredential(ref Username, ref Password))
             {
+                _Mode = enConnectionMode.Registry;
                 txtUsername.Text = Username;
                 txtPassword.Text = "*******";
             }
             else
+            {
+                _Mode = enConnectionMode.Typing;
+                txtUsername.Text = string.Empty;
+                txtPassword.Text = string.Empty;
                 return;
+            }
         }
         private void txtUsername_TextChanged(object sender, EventArgs e)
         {

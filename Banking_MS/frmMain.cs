@@ -106,6 +106,9 @@ namespace Banking_MS
             btnTransactions.BackColor = _ActiveButtonBackColor;
             btnTransactions.ForeColor = _ACtiveButtonForeColor;
 
+            btnTransactionsHistory.BackColor = _ActiveButtonBackColor;
+            btnTransactionsHistory.ForeColor = _ACtiveButtonForeColor;
+
             //Clients
             btnClientsList.BackColor = Color.White;
             btnClientsList.ForeColor = _ACtiveButtonForeColor;

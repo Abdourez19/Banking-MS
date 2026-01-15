@@ -14,7 +14,6 @@ D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\ob
 D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\obj\Debug\Banking_MS.Dashboard.frmDashboard.resources
 D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\obj\Debug\Banking_MS.frmMain.resources
 D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\obj\Debug\Banking_MS.Global.crtlPersonCard.resources
-D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\obj\Debug\Banking_MS.Global.frmSendEmail.resources
 D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\obj\Debug\Banking_MS.Properties.Resources.resources
 D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\obj\Debug\Banking_MS.Users.frmAdd_EditUser.resources
 D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\obj\Debug\Banking_MS.Users.frmUserDetails.resources
@@ -31,3 +30,4 @@ D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\ob
 D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\obj\Debug\Banking_MS.Transactions.frmTransfer.resources
 D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\obj\Debug\Banking_MS.Transactions.frmTransactionHistory.resources
 D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\obj\Debug\Banking_MS.Login.frmLogin.resources
+D:\Abou hadhoud PROGRAMMING\Additionnal Projects - Done\BankSystem\Banking_MS\obj\Debug\frmSendEmail.resources

@@ -151,8 +151,6 @@ namespace Banking_MS.Users
             _UserToUpdate.Username = txtUsername.Text;
             _UserToUpdate.Salary = Convert.ToDecimal(txtSalary.Text);
             _UserToUpdate.Permissions = _Permissions;
-
-
         }
         private async Task<bool> SaveNewUser()
         {

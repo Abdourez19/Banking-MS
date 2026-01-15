@@ -7,6 +7,7 @@ using System.Data;
 using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Versioning;
 using System.Security.Policy;
 using System.Security.Principal;
 using System.Text;
@@ -14,7 +15,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Banking_Business;
+using Banking_MS.Global;
 using BankingDTOs;
+
 
 namespace Banking_MS.Clients
 {
@@ -26,6 +29,7 @@ namespace Banking_MS.Clients
         string FilterColumn = "";
 
         private List<clsAllClientsListDTO> _ClientsList;
+        frmSendEmail _FrmSendEmail = null;
         
         public frmClientsList()
         {
@@ -234,13 +238,16 @@ namespace Banking_MS.Clients
 
 
 
-        
+
         private void tsmiSendEmail_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Sending Email Feature Will Be Added Soon", "ALERT",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                       
+            string SenderEmail = clsUtile.CurrentUser.Email;
+            string Receiveremail = dgvClientsList.CurrentRow.Cells["Email"].Value.ToString();
+            _FrmSendEmail = new frmSendEmail(SenderEmail, Receiveremail);
+            _FrmSendEmail.Show();
+            return;
         }
-
         
     }
 }

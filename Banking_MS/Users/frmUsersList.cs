@@ -25,7 +25,7 @@ namespace Banking_MS.Users
         int _RowsPerPage = 10;
         string FilterColumn = "";
         private List<clsAllUsersDTO> _UsersList;
-
+        frmSendEmail _FrmSendEmail = null;
 
         public frmUsersList()
         {
@@ -266,14 +266,11 @@ namespace Banking_MS.Users
         }
         private void tsmiSendEmail_Click(object sender, EventArgs e)
         {
-            if (dgvUsersList.CurrentRow == null)
-            {
-                MessageBox.Show($"There is no User Selected", "STOP",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-            MessageBox.Show("Sending Email Feature Will Be Added Soon", "ALERT",
-               MessageBoxButtons.OK, MessageBoxIcon.Information);
+            
+            _FrmSendEmail = new frmSendEmail(clsUtile.CurrentUser.Email,    
+                                              dgvUsersList.CurrentRow.Cells["Email"].Value.ToString());
+            _FrmSendEmail.Show();
+            return;
         }
         private void btnAddUser_Click(object sender, EventArgs e)
         {

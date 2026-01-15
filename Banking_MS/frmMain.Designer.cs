@@ -60,6 +60,8 @@
             this.btnClose = new System.Windows.Forms.Button();
             this.lblWindowTitle = new System.Windows.Forms.Label();
             this.tmExtandButton = new System.Windows.Forms.Timer(this.components);
+            this.panel9 = new System.Windows.Forms.Panel();
+            this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.panel1.SuspendLayout();
             this.panel7.SuspendLayout();
             this.pnlTransactions.SuspendLayout();
@@ -72,6 +74,8 @@
             this.panel6.SuspendLayout();
             this.panel8.SuspendLayout();
             this.panel5.SuspendLayout();
+            this.panel9.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             this.SuspendLayout();
             // 
             // panel1
@@ -86,6 +90,7 @@
             this.panel1.Controls.Add(this.panel2);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel1.Location = new System.Drawing.Point(3, 3);
+            this.panel1.Margin = new System.Windows.Forms.Padding(5);
             this.panel1.Name = "panel1";
             this.panel1.Padding = new System.Windows.Forms.Padding(3, 3, 6, 3);
             this.panel1.Size = new System.Drawing.Size(239, 641);
@@ -458,7 +463,7 @@
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel4.Location = new System.Drawing.Point(242, 3);
             this.panel4.Name = "panel4";
-            this.panel4.Padding = new System.Windows.Forms.Padding(7);
+            this.panel4.Padding = new System.Windows.Forms.Padding(3);
             this.panel4.Size = new System.Drawing.Size(687, 85);
             this.panel4.TabIndex = 1;
             // 
@@ -470,9 +475,9 @@
             this.panel6.Controls.Add(this.lblWindowTitle);
             this.panel6.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.panel6.Location = new System.Drawing.Point(7, 7);
+            this.panel6.Location = new System.Drawing.Point(3, 3);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(673, 71);
+            this.panel6.Size = new System.Drawing.Size(681, 79);
             this.panel6.TabIndex = 0;
             // 
             // panel8
@@ -481,9 +486,9 @@
             this.panel8.Controls.Add(this.lblUsername);
             this.panel8.Dock = System.Windows.Forms.DockStyle.Right;
             this.panel8.ForeColor = System.Drawing.Color.Transparent;
-            this.panel8.Location = new System.Drawing.Point(568, 29);
+            this.panel8.Location = new System.Drawing.Point(576, 29);
             this.panel8.Name = "panel8";
-            this.panel8.Size = new System.Drawing.Size(105, 42);
+            this.panel8.Size = new System.Drawing.Size(105, 50);
             this.panel8.TabIndex = 3;
             // 
             // label2
@@ -514,14 +519,14 @@
             this.panel5.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel5.Location = new System.Drawing.Point(0, 0);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(673, 29);
+            this.panel5.Size = new System.Drawing.Size(681, 29);
             this.panel5.TabIndex = 2;
             // 
             // btnClose
             // 
             this.btnClose.Dock = System.Windows.Forms.DockStyle.Right;
             this.btnClose.Image = global::Banking_MS.Properties.Resources.btnClose;
-            this.btnClose.Location = new System.Drawing.Point(648, 0);
+            this.btnClose.Location = new System.Drawing.Point(656, 0);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(25, 29);
             this.btnClose.TabIndex = 1;
@@ -543,11 +548,33 @@
             this.tmExtandButton.Interval = 20;
             this.tmExtandButton.Tick += new System.EventHandler(this.tmExtandButton_Tick);
             // 
+            // panel9
+            // 
+            this.panel9.Controls.Add(this.pictureBox2);
+            this.panel9.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panel9.Location = new System.Drawing.Point(242, 88);
+            this.panel9.Name = "panel9";
+            this.panel9.Size = new System.Drawing.Size(687, 556);
+            this.panel9.TabIndex = 2;
+            // 
+            // pictureBox2
+            // 
+            this.pictureBox2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox2.Image = global::Banking_MS.Properties.Resources.Home_Picture;
+            this.pictureBox2.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox2.Name = "pictureBox2";
+            this.pictureBox2.Padding = new System.Windows.Forms.Padding(5);
+            this.pictureBox2.Size = new System.Drawing.Size(687, 556);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox2.TabIndex = 0;
+            this.pictureBox2.TabStop = false;
+            // 
             // frmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(932, 647);
+            this.Controls.Add(this.panel9);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -573,6 +600,8 @@
             this.panel8.ResumeLayout(false);
             this.panel8.PerformLayout();
             this.panel5.ResumeLayout(false);
+            this.panel9.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -610,6 +639,8 @@
         private System.Windows.Forms.Panel panel8;
         private System.Windows.Forms.Label lblUsername;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Panel panel9;
+        private System.Windows.Forms.PictureBox pictureBox2;
     }
 }
 

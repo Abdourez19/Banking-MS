@@ -146,6 +146,7 @@ namespace Banking_MS.Clients
             _ClientToUpdate.MiddleName = txtMiddleName.Text;
             _ClientToUpdate.LastName = txtLastName.Text;
             _ClientToUpdate.Phone = ontxtPhone.Text;
+            _ClientToUpdate.Email = txtEmail.Text;
             _ClientToUpdate.DateOfBirth = dtpDateOfPicker.Value;
             _ClientToUpdate.AccountNumber = txtAccountNumber.Text;
 
@@ -233,14 +234,11 @@ namespace Banking_MS.Clients
                         }
 
                         if (!clsPerson.IsEmailExists(txtEmail.Text))
-                        {
                             _ClientToUpdate.Email = txtEmail.Text;
-                        }
                         else
                         {
                             MessageBox.Show("Email Is Already Taken, Choose An Other One..! ", "Warning",
                             MessageBoxButtons.OK, MessageBoxIcon.Stop);
-
                             return;
                         }
                     }
