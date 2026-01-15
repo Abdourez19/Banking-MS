@@ -41,7 +41,6 @@
             this.label13 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
-            this.ontxtPhone = new Banking_MS.Global.OnlyNumbersTextBox();
             this.txtMiddleName = new System.Windows.Forms.TextBox();
             this.txtFirstName = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -54,6 +53,7 @@
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.cbTransactionsHistory = new System.Windows.Forms.CheckBox();
             this.label3 = new System.Windows.Forms.Label();
             this.txtNewPassord = new System.Windows.Forms.TextBox();
             this.lblNewPassword = new System.Windows.Forms.Label();
@@ -72,6 +72,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.lblOldPassword = new System.Windows.Forms.Label();
             this.errorProvider = new System.Windows.Forms.ErrorProvider(this.components);
+            this.ontxtPhone = new Banking_MS.Global.OnlyNumbersTextBox();
             this.panel2.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -228,14 +229,6 @@
             this.label4.TabIndex = 13;
             this.label4.Text = "*";
             // 
-            // ontxtPhone
-            // 
-            this.ontxtPhone.Location = new System.Drawing.Point(263, 113);
-            this.ontxtPhone.Name = "ontxtPhone";
-            this.ontxtPhone.Size = new System.Drawing.Size(140, 25);
-            this.ontxtPhone.TabIndex = 4;
-            this.ontxtPhone.Validating += new System.ComponentModel.CancelEventHandler(this.txtRequired_Validating);
-            // 
             // txtMiddleName
             // 
             this.txtMiddleName.Location = new System.Drawing.Point(263, 53);
@@ -343,6 +336,7 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.groupBox1.Controls.Add(this.cbTransactionsHistory);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.txtNewPassord);
             this.groupBox1.Controls.Add(this.lblNewPassword);
@@ -368,6 +362,18 @@
             this.groupBox1.TabIndex = 26;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "User Info:";
+            // 
+            // cbTransactionsHistory
+            // 
+            this.cbTransactionsHistory.AutoSize = true;
+            this.cbTransactionsHistory.Location = new System.Drawing.Point(513, 151);
+            this.cbTransactionsHistory.Name = "cbTransactionsHistory";
+            this.cbTransactionsHistory.Size = new System.Drawing.Size(154, 21);
+            this.cbTransactionsHistory.TabIndex = 30;
+            this.cbTransactionsHistory.Tag = "16";
+            this.cbTransactionsHistory.Text = "Transactions History";
+            this.cbTransactionsHistory.UseVisualStyleBackColor = true;
+            this.cbTransactionsHistory.CheckedChanged += new System.EventHandler(this.cbPermissions_CheckedChanged);
             // 
             // label3
             // 
@@ -553,6 +559,14 @@
             this.errorProvider.BlinkRate = 20;
             this.errorProvider.ContainerControl = this;
             // 
+            // ontxtPhone
+            // 
+            this.ontxtPhone.Location = new System.Drawing.Point(263, 113);
+            this.ontxtPhone.Name = "ontxtPhone";
+            this.ontxtPhone.Size = new System.Drawing.Size(140, 25);
+            this.ontxtPhone.TabIndex = 4;
+            this.ontxtPhone.Validating += new System.ComponentModel.CancelEventHandler(this.txtRequired_Validating);
+            // 
             // frmAdd_EditUser
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -566,12 +580,13 @@
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Location = new System.Drawing.Point(380, 120);
             this.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.Name = "frmAdd_EditUser";
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "frmAddNewUser";
+            this.Load += new System.EventHandler(this.frmAdd_EditUser_Load);
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.groupBox2.ResumeLayout(false);
@@ -628,5 +643,6 @@
         private System.Windows.Forms.TextBox txtNewPassord;
         private System.Windows.Forms.Label lblNewPassword;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.CheckBox cbTransactionsHistory;
     }
 }

@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Banking.Business;
 using Banking_Business;
+using Banking_MS.Global;
 using BankingDTOs;
 using BankingDTOs.UserDTOs;
 
@@ -208,7 +209,6 @@ namespace Banking_MS.Users
         {
             _ResetUsersList();
         }
-
         private void tsmiUpdateUser_Click(object sender, EventArgs e)
         {
             if (dgvUsersList.CurrentRow == null)
@@ -225,17 +225,25 @@ namespace Banking_MS.Users
                 frm.ShowDialog();
             }
         }
-
         private async void tsmiDeleteUser_Click(object sender, EventArgs e)
         {
+            
+
             if (dgvUsersList.CurrentRow == null)
             {
                 MessageBox.Show($"There is no User Selected", "STOP",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+
             if (int.TryParse(dgvUsersList.CurrentRow.Cells["UserID"].Value.ToString(), out int ID))
             {
+                if (clsUtile.CurrentUser.UserID == ID)
+                {
+                    MessageBox.Show($"Current user can't be deleted!", "WARNING",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 if (MessageBox.Show($"Are You Sure You Want To Delete This User With ID [{ID}]", "CONFIRM",
                     MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.Cancel)
                 {
@@ -256,7 +264,6 @@ namespace Banking_MS.Users
                     MessageBoxButtons.OK);
 
         }
-
         private void tsmiSendEmail_Click(object sender, EventArgs e)
         {
             if (dgvUsersList.CurrentRow == null)
@@ -268,7 +275,6 @@ namespace Banking_MS.Users
             MessageBox.Show("Sending Email Feature Will Be Added Soon", "ALERT",
                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
-
         private void btnAddUser_Click(object sender, EventArgs e)
         {
             frmAdd_EditUser frm = new frmAdd_EditUser();

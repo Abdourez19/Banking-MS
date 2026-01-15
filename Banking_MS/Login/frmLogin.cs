@@ -68,8 +68,6 @@ namespace Banking_MS.Login
             if (clsUtile.GetStoredCredential(ref Username, ref Password))
             {
                 txtUsername.Text = Username;
-                //txtPassword.Text = Password;
-
                 txtPassword.Text = "*******";
             }
             else

@@ -47,7 +47,14 @@ namespace Banking_MS.Users
             InitializeComponent();
             _Mode = enMode.Update;
             _UserID = userID;
-            OpenFormAsUpdate();
+            //OpenFormAsUpdate();
+        }
+        private async void frmAdd_EditUser_Load(object sender, EventArgs e)
+        {
+            if (_Mode == enMode.Update)
+                await OpenFormAsUpdate();
+            else
+                return;
         }
 
         private async Task OpenFormAsUpdate()
@@ -83,6 +90,7 @@ namespace Banking_MS.Users
                 cbManageClients.Checked = true;
                 cbManageUsers.Checked = true;
                 cbManageTransactions.Checked = true;
+                cbTransactionsHistory.Checked = true;
                 return;
             }
             
@@ -98,6 +106,8 @@ namespace Banking_MS.Users
             if ((_UserToUpdate.Permissions & Convert.ToInt32(cbManageTransactions.Tag)) == Convert.ToInt32(cbManageTransactions.Tag))
                 cbManageTransactions.Checked = true;
 
+            if ((_UserToUpdate.Permissions & Convert.ToInt32(cbTransactionsHistory.Tag)) == Convert.ToInt32(cbTransactionsHistory.Tag))
+                cbTransactionsHistory.Checked = true;
 
 
         }
@@ -147,11 +157,7 @@ namespace Banking_MS.Users
         private async Task<bool> SaveNewUser()
         {
             if (!await clsUser.AddNewUserAsync(_UserToAdd))
-            {
-                MessageBox.Show("Something Went Wrong while Saving The User..!!", "ERROR",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
-            }
 
             MessageBox.Show($"User Added Successfully With Id [{_UserToAdd.UserID}]", "SUCCESS",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -177,6 +183,7 @@ namespace Banking_MS.Users
                             MessageBoxButtons.OK, MessageBoxIcon.Stop);
                         return;
                     }
+
 
                     CreateUserToAdd();
 
@@ -209,12 +216,15 @@ namespace Banking_MS.Users
                         this.Close();
                     }
                     else
-                    {
-                        MessageBox.Show("Something Went Wrong While Trying To Add User", "DONE",
-                                MessageBoxButtons.OK, MessageBoxIcon.Stop);
-                    }
-                        return;
+                        MessageBox.Show("Something went wrong while trying to add user!\n" +
+                            "Try again with another username.", "ERROR",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
 
+
+
+
+                    //update
                 case enMode.Update:
                     if (!this.ValidateChildren())
                     {
@@ -223,7 +233,7 @@ namespace Banking_MS.Users
                         return;
                     }
 
-                    UpdateUserInfo();
+                    await UpdateUserInfo();
 
                     if (_UserToUpdate.Email != txtEmail.Text)
                     {
@@ -235,14 +245,11 @@ namespace Banking_MS.Users
                         }
 
                         if (!clsPerson.IsEmailExists(txtEmail.Text))
-                        {
                             _UserToUpdate.Email = txtEmail.Text;
-                        }
                         else
                         {
                             MessageBox.Show("Email Is Already Taken, Choose An Other One..! ", "Warning",
                             MessageBoxButtons.OK, MessageBoxIcon.Stop);
-
                             return;
                         }
                     }
@@ -270,10 +277,8 @@ namespace Banking_MS.Users
                         this.Close();
                     }
                     else
-                    {
-                        MessageBox.Show("Something Went Wrong While Trying To Add User", "DONE",
-                                MessageBoxButtons.OK, MessageBoxIcon.Stop);
-                    }
+                        MessageBox.Show("Something Went Wrong While Trying To Add User! ", "ERROR",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                     return;
             }
@@ -376,11 +381,12 @@ namespace Banking_MS.Users
             else
                 errorProvider.SetError(textBox, null);
         }
-
         private void txtPassword_KeyPress(object sender, KeyPressEventArgs e)
         {
             if (char.IsWhiteSpace(e.KeyChar))
                 e.Handled = true;
         }
+
+        
     }
 }

@@ -16,7 +16,6 @@ namespace Banking_MS.Global
 {
     public partial class ctrlClientCard : UserControl
     {
-        int _ClientID;
         clsOneClientDTO _Client = null;
         public ctrlClientCard()
         {

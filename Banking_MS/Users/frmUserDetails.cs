@@ -23,7 +23,7 @@ namespace Banking_MS.Users
         {
             InitializeComponent();
             _UserID = userID;
-            _LoadUserData(_UserID);
+            
         }
 
         private void _FillUserInfo()
@@ -48,6 +48,9 @@ namespace Banking_MS.Users
             _FillUserInfo();
             return;
         }
-
+        private async void frmUserDetails_Load(object sender, EventArgs e)
+        {
+            await _LoadUserData(_UserID);
+        }
     }
 }

@@ -30,10 +30,10 @@
         {
             this.components = new System.ComponentModel.Container();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.btnManageAccount = new System.Windows.Forms.Button();
+            this.panel7 = new System.Windows.Forms.Panel();
+            this.btnTransactionsHistory = new System.Windows.Forms.Button();
             this.btnLogout = new System.Windows.Forms.Button();
             this.pnlTransactions = new System.Windows.Forms.Panel();
-            this.btnTransactionsHistory = new System.Windows.Forms.Button();
             this.btnTransfer = new System.Windows.Forms.Button();
             this.btnWithdraw = new System.Windows.Forms.Button();
             this.btnDeposit = new System.Windows.Forms.Button();
@@ -53,11 +53,15 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.panel4 = new System.Windows.Forms.Panel();
             this.panel6 = new System.Windows.Forms.Panel();
+            this.panel8 = new System.Windows.Forms.Panel();
+            this.label2 = new System.Windows.Forms.Label();
+            this.lblUsername = new System.Windows.Forms.Label();
+            this.panel5 = new System.Windows.Forms.Panel();
             this.btnClose = new System.Windows.Forms.Button();
             this.lblWindowTitle = new System.Windows.Forms.Label();
             this.tmExtandButton = new System.Windows.Forms.Timer(this.components);
-            this.panel5 = new System.Windows.Forms.Panel();
             this.panel1.SuspendLayout();
+            this.panel7.SuspendLayout();
             this.pnlTransactions.SuspendLayout();
             this.pnlUsers.SuspendLayout();
             this.pnlClients.SuspendLayout();
@@ -66,13 +70,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.panel4.SuspendLayout();
             this.panel6.SuspendLayout();
+            this.panel8.SuspendLayout();
             this.panel5.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
             // 
             this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.btnManageAccount);
+            this.panel1.Controls.Add(this.panel7);
             this.panel1.Controls.Add(this.btnLogout);
             this.panel1.Controls.Add(this.pnlTransactions);
             this.panel1.Controls.Add(this.pnlUsers);
@@ -86,31 +91,41 @@
             this.panel1.Size = new System.Drawing.Size(239, 641);
             this.panel1.TabIndex = 0;
             // 
-            // btnManageAccount
+            // panel7
             // 
-            this.btnManageAccount.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(150)))), ((int)(((byte)(111)))));
-            this.btnManageAccount.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.btnManageAccount.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.btnManageAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnManageAccount.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold);
-            this.btnManageAccount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.btnManageAccount.Image = global::Banking_MS.Properties.Resources.Profile;
-            this.btnManageAccount.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnManageAccount.Location = new System.Drawing.Point(3, 562);
-            this.btnManageAccount.MaximumSize = new System.Drawing.Size(222, 38);
-            this.btnManageAccount.MinimumSize = new System.Drawing.Size(222, 38);
-            this.btnManageAccount.Name = "btnManageAccount";
-            this.btnManageAccount.Padding = new System.Windows.Forms.Padding(3);
-            this.btnManageAccount.Size = new System.Drawing.Size(222, 38);
-            this.btnManageAccount.TabIndex = 2;
-            this.btnManageAccount.Tag = "";
-            this.btnManageAccount.Text = "          Account";
-            this.btnManageAccount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnManageAccount.UseVisualStyleBackColor = false;
+            this.panel7.Controls.Add(this.btnTransactionsHistory);
+            this.panel7.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel7.Location = new System.Drawing.Point(3, 389);
+            this.panel7.MaximumSize = new System.Drawing.Size(230, 47);
+            this.panel7.MinimumSize = new System.Drawing.Size(230, 47);
+            this.panel7.Name = "panel7";
+            this.panel7.Padding = new System.Windows.Forms.Padding(0, 0, 8, 0);
+            this.panel7.Size = new System.Drawing.Size(230, 47);
+            this.panel7.TabIndex = 2;
+            // 
+            // btnTransactionsHistory
+            // 
+            this.btnTransactionsHistory.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.btnTransactionsHistory.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.btnTransactionsHistory.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.btnTransactionsHistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTransactionsHistory.Font = new System.Drawing.Font("Segoe UI Black", 12F, System.Drawing.FontStyle.Bold);
+            this.btnTransactionsHistory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(150)))), ((int)(((byte)(111)))));
+            this.btnTransactionsHistory.Location = new System.Drawing.Point(0, 0);
+            this.btnTransactionsHistory.MaximumSize = new System.Drawing.Size(222, 47);
+            this.btnTransactionsHistory.MinimumSize = new System.Drawing.Size(222, 47);
+            this.btnTransactionsHistory.Name = "btnTransactionsHistory";
+            this.btnTransactionsHistory.Size = new System.Drawing.Size(222, 47);
+            this.btnTransactionsHistory.TabIndex = 0;
+            this.btnTransactionsHistory.Tag = "16";
+            this.btnTransactionsHistory.Text = "Transactions History";
+            this.btnTransactionsHistory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnTransactionsHistory.UseVisualStyleBackColor = false;
+            this.btnTransactionsHistory.Click += new System.EventHandler(this.btnTransactionsHistory_Click_1);
             // 
             // btnLogout
             // 
-            this.btnLogout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(10)))), ((int)(((byte)(150)))), ((int)(((byte)(111)))));
+            this.btnLogout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
             this.btnLogout.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.btnLogout.FlatAppearance.BorderColor = System.Drawing.Color.White;
             this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -134,38 +149,18 @@
             // pnlTransactions
             // 
             this.pnlTransactions.BackColor = System.Drawing.Color.White;
-            this.pnlTransactions.Controls.Add(this.btnTransactionsHistory);
             this.pnlTransactions.Controls.Add(this.btnTransfer);
             this.pnlTransactions.Controls.Add(this.btnWithdraw);
             this.pnlTransactions.Controls.Add(this.btnDeposit);
             this.pnlTransactions.Controls.Add(this.btnTransactions);
             this.pnlTransactions.Dock = System.Windows.Forms.DockStyle.Top;
             this.pnlTransactions.Location = new System.Drawing.Point(3, 342);
-            this.pnlTransactions.MaximumSize = new System.Drawing.Size(230, 179);
+            this.pnlTransactions.MaximumSize = new System.Drawing.Size(230, 149);
             this.pnlTransactions.MinimumSize = new System.Drawing.Size(222, 47);
             this.pnlTransactions.Name = "pnlTransactions";
             this.pnlTransactions.Padding = new System.Windows.Forms.Padding(0, 0, 8, 0);
             this.pnlTransactions.Size = new System.Drawing.Size(230, 47);
             this.pnlTransactions.TabIndex = 3;
-            // 
-            // btnTransactionsHistory
-            // 
-            this.btnTransactionsHistory.Dock = System.Windows.Forms.DockStyle.Top;
-            this.btnTransactionsHistory.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.btnTransactionsHistory.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTransactionsHistory.Font = new System.Drawing.Font("Segoe UI Black", 10F, System.Drawing.FontStyle.Bold);
-            this.btnTransactionsHistory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(55)))), ((int)(((byte)(150)))), ((int)(((byte)(111)))));
-            this.btnTransactionsHistory.Location = new System.Drawing.Point(0, 137);
-            this.btnTransactionsHistory.MaximumSize = new System.Drawing.Size(219, 30);
-            this.btnTransactionsHistory.MinimumSize = new System.Drawing.Size(219, 30);
-            this.btnTransactionsHistory.Name = "btnTransactionsHistory";
-            this.btnTransactionsHistory.Size = new System.Drawing.Size(219, 30);
-            this.btnTransactionsHistory.TabIndex = 5;
-            this.btnTransactionsHistory.Tag = "256";
-            this.btnTransactionsHistory.Text = "          Transactions History";
-            this.btnTransactionsHistory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnTransactionsHistory.UseVisualStyleBackColor = true;
-            this.btnTransactionsHistory.Click += new System.EventHandler(this.btnTransactionsHistory_Click);
             // 
             // btnTransfer
             // 
@@ -238,7 +233,7 @@
             this.btnTransactions.Name = "btnTransactions";
             this.btnTransactions.Size = new System.Drawing.Size(222, 47);
             this.btnTransactions.TabIndex = 1;
-            this.btnTransactions.Tag = "16";
+            this.btnTransactions.Tag = "8";
             this.btnTransactions.Text = "Transactions";
             this.btnTransactions.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnTransactions.UseVisualStyleBackColor = false;
@@ -311,7 +306,7 @@
             this.btnUsers.Name = "btnUsers";
             this.btnUsers.Size = new System.Drawing.Size(222, 47);
             this.btnUsers.TabIndex = 1;
-            this.btnUsers.Tag = "8";
+            this.btnUsers.Tag = "4";
             this.btnUsers.Text = "Users";
             this.btnUsers.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnUsers.UseVisualStyleBackColor = false;
@@ -470,6 +465,7 @@
             // panel6
             // 
             this.panel6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(150)))), ((int)(((byte)(111)))));
+            this.panel6.Controls.Add(this.panel8);
             this.panel6.Controls.Add(this.panel5);
             this.panel6.Controls.Add(this.lblWindowTitle);
             this.panel6.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -478,6 +474,48 @@
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(673, 71);
             this.panel6.TabIndex = 0;
+            // 
+            // panel8
+            // 
+            this.panel8.Controls.Add(this.label2);
+            this.panel8.Controls.Add(this.lblUsername);
+            this.panel8.Dock = System.Windows.Forms.DockStyle.Right;
+            this.panel8.ForeColor = System.Drawing.Color.Transparent;
+            this.panel8.Location = new System.Drawing.Point(568, 29);
+            this.panel8.Name = "panel8";
+            this.panel8.Size = new System.Drawing.Size(105, 42);
+            this.panel8.TabIndex = 3;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.Transparent;
+            this.label2.Location = new System.Drawing.Point(8, 13);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(33, 15);
+            this.label2.TabIndex = 1;
+            this.label2.Text = "User:";
+            // 
+            // lblUsername
+            // 
+            this.lblUsername.AutoSize = true;
+            this.lblUsername.Font = new System.Drawing.Font("Segoe UI Semibold", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblUsername.ForeColor = System.Drawing.Color.Transparent;
+            this.lblUsername.Location = new System.Drawing.Point(42, 13);
+            this.lblUsername.Name = "lblUsername";
+            this.lblUsername.Size = new System.Drawing.Size(60, 15);
+            this.lblUsername.TabIndex = 0;
+            this.lblUsername.Text = "Username";
+            // 
+            // panel5
+            // 
+            this.panel5.Controls.Add(this.btnClose);
+            this.panel5.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panel5.Location = new System.Drawing.Point(0, 0);
+            this.panel5.Name = "panel5";
+            this.panel5.Size = new System.Drawing.Size(673, 29);
+            this.panel5.TabIndex = 2;
             // 
             // btnClose
             // 
@@ -505,15 +543,6 @@
             this.tmExtandButton.Interval = 20;
             this.tmExtandButton.Tick += new System.EventHandler(this.tmExtandButton_Tick);
             // 
-            // panel5
-            // 
-            this.panel5.Controls.Add(this.btnClose);
-            this.panel5.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel5.Location = new System.Drawing.Point(0, 0);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(673, 29);
-            this.panel5.TabIndex = 2;
-            // 
             // frmMain
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
@@ -530,6 +559,7 @@
             this.Text = "Banking Main Menu";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.panel1.ResumeLayout(false);
+            this.panel7.ResumeLayout(false);
             this.pnlTransactions.ResumeLayout(false);
             this.pnlUsers.ResumeLayout(false);
             this.pnlClients.ResumeLayout(false);
@@ -540,6 +570,8 @@
             this.panel4.ResumeLayout(false);
             this.panel6.ResumeLayout(false);
             this.panel6.PerformLayout();
+            this.panel8.ResumeLayout(false);
+            this.panel8.PerformLayout();
             this.panel5.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -562,19 +594,22 @@
         private System.Windows.Forms.Button btnUsersList;
         private System.Windows.Forms.Button btnUsers;
         private System.Windows.Forms.Panel pnlTransactions;
-        private System.Windows.Forms.Button btnTransactionsHistory;
         private System.Windows.Forms.Button btnTransfer;
         private System.Windows.Forms.Button btnWithdraw;
         private System.Windows.Forms.Button btnDeposit;
         private System.Windows.Forms.Button btnTransactions;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Panel panel6;
-        private System.Windows.Forms.Button btnManageAccount;
         private System.Windows.Forms.Button btnLogout;
         private System.Windows.Forms.Timer tmExtandButton;
         private System.Windows.Forms.Label lblWindowTitle;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Panel panel7;
+        private System.Windows.Forms.Button btnTransactionsHistory;
+        private System.Windows.Forms.Panel panel8;
+        private System.Windows.Forms.Label lblUsername;
+        private System.Windows.Forms.Label label2;
     }
 }
 

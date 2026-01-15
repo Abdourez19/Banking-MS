@@ -18,6 +18,7 @@ using Banking_MS.Login;
 using Banking_MS.Transactions;
 using Banking_MS.Users;
 using BankingDTOs;
+using BankingDTOs.UserDTOs;
 
 namespace Banking_MS
 {
@@ -33,9 +34,26 @@ namespace Banking_MS
         {
             InitializeComponent();
             _FrmLogin = frm;
+            lblUsername.Text = clsUtile.CurrentUser.Username;
         }
 
-        
+
+        private bool _IsPermissionGranted(int Permissions, Button button)
+        {
+            int.TryParse(button.Tag.ToString(), out int permission);
+
+            if ((clsUtile.CurrentUser.Permissions == -1 ) ||
+               ((clsUtile.CurrentUser.Permissions & permission) == permission))
+                return true;
+
+            else
+            {
+                MessageBox.Show("You don't have access to this menu, Please contact you Admin!", "Access Denied",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return false;
+            }
+            
+        }
         private void _ButtonExpansionMotion(Panel panel)
         {
             while (_IsPanelExpanded == false)
@@ -113,9 +131,6 @@ namespace Banking_MS
             btnTransfer.BackColor = Color.White;
             btnTransfer.ForeColor = _ACtiveButtonForeColor;
 
-            btnTransactionsHistory.BackColor = Color.White;
-            btnTransactionsHistory.ForeColor = _ACtiveButtonForeColor;
-
         }
         //close all panels, reset buttons color to white, set _IsButtonExpanded = false
         private void _ResetButtonsSizeAndColor()
@@ -128,7 +143,7 @@ namespace Banking_MS
 
             _ResetButtonColor(); 
         }
-        private void _HandleMenuButtonExpansion(Button button)
+        private void _HandleMenuButtonExpansion_Color(Button button)
         {
             _ResetButtonsSizeAndColor();
 
@@ -164,25 +179,43 @@ namespace Banking_MS
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            _HandleMenuButtonExpansion((Button)sender);
+
+            if (!_IsPermissionGranted(clsUtile.CurrentUser.Permissions, (Button)sender))
+                return;
+
+            _HandleMenuButtonExpansion_Color((Button)sender);
             lblWindowTitle.Text = btnDashboard.Text;
             frmDashboard dashboard = new frmDashboard();
             dashboard.ShowDialog();
         }
         private void btnClients_Click(object sender, EventArgs e)
         {
-            _HandleMenuButtonExpansion((Button)sender);
+            if (!_IsPermissionGranted(clsUtile.CurrentUser.Permissions, (Button)sender))
+                return;
+            _HandleMenuButtonExpansion_Color((Button)sender);
             lblWindowTitle.Text = btnClients.Text;
         }
         private void btnUsers_Click(object sender, EventArgs e)
         {
-            _HandleMenuButtonExpansion((Button)sender);
+            if (!_IsPermissionGranted(clsUtile.CurrentUser.Permissions, (Button)sender))
+                return;
+            _HandleMenuButtonExpansion_Color((Button)sender);
             lblWindowTitle.Text = btnUsers.Text;
         }
         private void btnTransactions_Click(object sender, EventArgs e)
         {
-            _HandleMenuButtonExpansion((Button)sender);
+            if (!_IsPermissionGranted(clsUtile.CurrentUser.Permissions, (Button)sender))
+                return;
+            _HandleMenuButtonExpansion_Color((Button)sender);
             lblWindowTitle.Text =  btnTransactions.Text;
+        }
+        private void btnTransactionsHistory_Click_1(object sender, EventArgs e)
+        {
+            if (!_IsPermissionGranted(clsUtile.CurrentUser.Permissions, (Button)sender))
+                return;
+            _HandleMenuButtonExpansion_Color((Button)sender);
+            frmTransactionHistory frm = new frmTransactionHistory();
+            frm.ShowDialog();
         }
 
 
@@ -255,5 +288,7 @@ namespace Banking_MS
                 this.Close();
             }
         }
+
+        
     }
 }
